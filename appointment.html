@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Appointment - Doctor Clinic</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: white; }
+    header { background: #0077b6; color: white; padding: 15px; text-align: center; }
+    nav { background: #023e8a; padding: 10px; text-align: center; }
+    nav a { color: white; text-decoration: none; margin: 0 15px; font-weight: bold; }
+    nav a:hover { text-decoration: underline; }
+    .container { width: 90%; max-width: 600px; margin: 30px auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+    input, select, button { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; }
+    button { background: #0077b6; color: white; border: none; cursor: pointer; }
+    button:hover { background: #023e8a; }
+    .appointments { margin-top: 20px; }
+    .appointment-item { background: #e9ecef; padding: 10px; border-radius: 8px; margin-bottom: 10px; }
+    body { background-image:url('b.png');
+          background-repeat: no-repeat;
+          background-size: cover;
+}
+  </style>
+</head>
+
+<body>
+<header>
+  <h1>Book an Appointment</h1>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="appointment.html">Appointment</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<div class="container">
+  <form id="appointmentForm">
+    <input type="text" id="name" placeholder="Your Name" required>
+    <input type="tel" id="phone" placeholder="Phone Number" required pattern="[0-9]{10}">
+    <select id="doctor" required>
+      <option value="">Select Doctor</option>
+      <option value="Dr. Avinash - Cardiologist">Dr. Avinash  - Cardiologist</option>
+      <option value="Dr. Mehta - Dentist">Dr. Mehta - Dentist</option>
+      <option value="Dr. Khan - General Physician">Dr. Khan - General Physician</option>
+      <option value="Dr. LD Khanna - Neurologist">Dr. Khanna - Neurologist</option>
+      <option value="Dr. Misti Murmu - Gynecologist">Dr. Murmu - Gynecologist</option>
+    </select>
+    <input type="date" id="date" required>
+    <input type="time" id="time" required>
+    <button type="submit">Book Appointment</button>
+  </form>
+
+  <div class="appointments">
+    <h2>Upcoming Appointments</h2>
+    <div id="appointmentList"></div>
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById('appointmentForm');
+  const appointmentList = document.getElementById('appointmentList');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById('name').value;
+    const phone = document.getElementById('phone').value;
+    const doctor = document.getElementById('doctor').value;
+    const date = document.getElementById('date').value;
+    const time = document.getElementById('time').value;
+
+    const div = document.createElement('div');
+    div.classList.add('appointment-item');
+    div.innerHTML = `<strong>${name}</strong> (${phone}) booked <br> 
+                     Doctor: ${doctor} <br>
+                     Date: ${date}, Time: ${time}`;
+
+    appointmentList.appendChild(div);
+
+    form.reset();
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Clinic - Home</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f4f6f9; }
+    header { background: #0077b6; color: white; padding: 15px; text-align: center; }
+    nav { background: #023e8a; padding: 10px; text-align: center; }
+    nav a { color: white; text-decoration: none; margin: 0 15px; font-weight: bold; }
+    nav a:hover { text-decoration: underline; }
+    .container { padding: 30px; text-align: center; }
+    body {margin: 0;
+    padding: 0;
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: background-image 1s ease-in-out;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Welcome to Our Doctor's Clinic</h1>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="appointment.html">Appointment</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<div class="container">
+  <h2>Your Health, Our Priority</h2>
+  <p>We provide the best healthcare services with experienced doctors and modern facilities.</p>
+  <br>
+  </div>
+  <script>
+     const images = [
+    "doc female.png",
+    "hosiin.png",
+    "hosout.png"
+  ];
+   let index = 0;
+  const changeBackground = () => {
+    document.body.style.backgroundImage = `url('${images[index]}')`;
+    index = (index + 1) % images.length; 
+  };
+
+  changeBackground();
+  setInterval(changeBackground, 5000);
+</script>
+<footer>
+  <marquee 
+    behavior="scroll" 
+    direction="left" 
+    bgcolor="pink" 
+    style="border:3px dotted yellow; 
+           position:fixed; 
+           bottom:30px; 
+           left:0; 
+           width:100%;
+           padding:5px;">
+    Note: This is a special offer for all new patients — an exciting discount of 40% on the very first treatment. To avail, click the button below.
+  </marquee>
+
+  <a href="appointment.html">
+    <button style="position:fixed; bottom:5px; right:20px;">Click Me</button>
+  </a>
+</footer>
+</body>
+</html>
